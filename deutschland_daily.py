@@ -116,11 +116,21 @@ def send_email(html: str, date_str: str) -> tuple[int, int]:
     from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
 
-    gmail_address = os.environ.get("GMAIL_ADDRESS")
-    gmail_password = os.environ.get("GMAIL_APP_PASSWORD")
+    # スマホからの貼り付けで混ざりやすい前後の改行・空白（全角含む）を除く。
+    # アプリパスワードは「abcd efgh ijkl mnop」のような区切りの空白も除く。
+    gmail_address = re.sub(r"\s", "", os.environ.get("GMAIL_ADDRESS") or "")
+    gmail_password = re.sub(r"\s", "", os.environ.get("GMAIL_APP_PASSWORD") or "")
     if not gmail_address or not gmail_password:
         print("📧 メール設定なし（スキップ）")
         return 0, 0
+    # 値そのものは出さず、形がおかしくないかだけ表示する
+    print(
+        f"  🔎 設定チェック: GMAIL_ADDRESS は @{'あり' if '@' in gmail_address else 'なし'}・"
+        f"{'半角のみ' if gmail_address.isascii() else '全角文字あり'}／"
+        f"GMAIL_APP_PASSWORD は {len(gmail_password)}文字・"
+        f"{'英字のみ' if gmail_password.isascii() and gmail_password.isalpha() else '英字以外を含む'}"
+        "（正しくは16文字・英字のみ）"
+    )
 
     recipients: list[str] = []
     worker_url = os.environ.get("WORKER_URL")
