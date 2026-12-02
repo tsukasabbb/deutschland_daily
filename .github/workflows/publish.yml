@@ -1,8 +1,13 @@
 name: 🇩🇪 DEUTSCHLAND DAILY 毎朝自動発行
 
 on:
+  # 毎朝のクラウドタスクが今日の号を claude/ ブランチに push すると起動し、
+  # main に取り込んでから 7:00 JST まで待って配信する。
+  push:
+    branches: ['claude/**']
+    paths: ['docs/index.html']
   schedule:
-    - cron: '10 22 * * *'  # 日本時間 毎朝7:10（予備。通常は6:55のクラウドタスクが手動起動する）
+    - cron: '20 22 * * *'  # 日本時間 毎朝7:20（予備。配信済みなら自動スキップ）
   workflow_dispatch:
 
 # 予約起動と遅れて動く cron が重なっても順番に実行する（重複配信防止）
@@ -23,12 +28,57 @@ jobs:
       - name: リポジトリをチェックアウト
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: main
+          fetch-depth: 0
 
       - name: Python セットアップ
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
+      # claude/ ブランチに届いた今日の号を main に取り込む（日付が今日でなければ止める）
+      - name: 📥 今日の号を main に取り込む
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout "origin/${{ github.ref_name }}" -- docs/index.html
+          LABEL=$(python - <<'EOF'
+          import re, pathlib
+          from datetime import datetime, timedelta, timezone
+          html = pathlib.Path("docs/index.html").read_text(encoding="utf-8")
+          m = re.search(r"<title>[^<]*?(\d{4})年(\d{1,2})月(\d{1,2})日", html)
+          now = datetime.now(timezone.utc) + timedelta(hours=9)
+          today = f"{now.year}年{now.month}月{now.day}日"
+          got = f"{m[1]}年{int(m[2])}月{int(m[3])}日" if m else "不明"
+          if got != today:
+              raise SystemExit(f"号の日付 {got} が今日 {today} と一致しません")
+          print(today)
+          EOF
+          )
+          if git diff --cached --quiet; then
+            echo "main にすでに同じ号があります"
+          else
+            git commit -m "DEUTSCHLAND DAILY: ${LABEL}号を追加"
+            git push origin HEAD:main
+          fi
+          git push origin --delete "${{ github.ref_name }}" || true
+
+      - name: ⏰ 7:00 JST まで待つ
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          python - <<'EOF'
+          import time
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone.utc) + timedelta(hours=9)
+          target = now.replace(hour=7, minute=0, second=0, microsecond=0)
+          wait = (target - now).total_seconds()
+          if 0 < wait < 5 * 3600:
+              print(f"{int(wait // 60)}分待ちます")
+              time.sleep(wait)
+          else:
+              print("待たずに配信します")
+          EOF
 
       # 毎朝のクラウドタスク（Claude）が docs/index.html に用意した号を、そのまま配信する。
       # 日付が今日でなければ配信を止める（赤く失敗表示される）が、デプロイは続ける。

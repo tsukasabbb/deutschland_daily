@@ -11,10 +11,10 @@ Webで公開し、購読者にメールで届けます。
 
 | 時刻(JST) | だれが | 何をする |
 |---|---|---|
-| 5:40 | クラウド定期タスク「DEUTSCHLAND DAILY 毎朝の号作成」 | Web検索で記事を集め、`docs/index.html` を今日の号に書き換えて main に push |
-| 6:55 | クラウド定期タスク「DEUTSCHLAND DAILY 毎朝7時の配信起動」 | GitHub Actions（publish.yml）を1回起動 |
-| 7:00頃 | GitHub Actions | `deutschland_daily.py --mail-only` でメール配信 → バックナンバー保存 → GitHub Pages 公開 |
-| 7:10 | GitHub Actions（予備の cron） | 上が動かなかったときだけ配信（同日2回目は自動スキップ） |
+| 5:40 | クラウド定期タスク「DEUTSCHLAND DAILY 毎朝の号作成」 | Web検索で記事を集め、`docs/index.html` を今日の号に書き換えて `claude/issue-YYYYMMDD` ブランチに push |
+| push 直後 | GitHub Actions（publish.yml） | 号の日付が今日か確かめて main に取り込み、7:00 まで待機 |
+| 7:00 | GitHub Actions | `deutschland_daily.py --mail-only` でメール配信 → バックナンバー保存 → GitHub Pages 公開 |
+| 7:20 | GitHub Actions（予備の cron） | 上が動かなかったときだけ配信（同日2回目は自動スキップ） |
 
 ## 最初に一度だけやること（ご本人の作業）
 
