@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DEUTSCHLAND DAILY — バックナンバー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber:#C9A227; --amber2:#FFCC00;
+    --ink:#141414; --ink2:#2E2E2E; --muted:#6B6B6B;
+    --paper:#F7F6F3; --card:#fff; --rule:#D9D5CC; --blue:#1A4E8C;
+    --mark:#FCE7B2;
+    --c-malt:#8B6914; --c-hop:#4A7C2F; --c-water:#1A6B8C; --c-adj:#9B4E9E;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{font-size:16px;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--paper); color:var(--ink);
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:var(--ink); color:#fff;
+    padding:2rem 1.5rem 1.5rem; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  header::before{
+    content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(255,204,0,.05) 0,rgba(255,204,0,.05) 1px,transparent 1px,transparent 60px);
+    pointer-events:none;
+  }
+  .eyebrow{font-size:.6rem;letter-spacing:.35em;color:var(--amber2);text-transform:uppercase;margin-bottom:.7rem;}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3.5rem);font-weight:900;color:#fff;letter-spacing:.06em;line-height:1;}
+  .rule{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);margin:.8rem auto;width:min(360px,70%);}
+  .subtitle{font-size:.7rem;color:rgba(255,255,255,.45);letter-spacing:.08em;}
+
+  main{max-width:760px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+  .section-label{
+    font-size:.62rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--amber);
+    border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:1rem;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .section-label::before{content:'';display:block;width:14px;height:2px;background:var(--amber);}
+
+  /* ── 検索 ── */
+  .search{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:1rem;margin-bottom:2rem;
+    position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(15,12,8,.05);}
+  .search-row{display:flex;gap:.5rem;}
+  .search input[type=search]{
+    flex:1;min-width:0;font:inherit;font-size:1rem;padding:.65rem .8rem;
+    border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);
+  }
+  .search input[type=search]:focus{outline:2px solid var(--amber);outline-offset:1px;background:#fff;}
+  .filters{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;align-items:center;}
+  .chip{
+    font:inherit;font-size:.75rem;padding:.3rem .75rem;border-radius:999px;cursor:pointer;
+    border:1px solid var(--rule);background:#fff;color:var(--ink2);
+  }
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .filters select{font:inherit;font-size:.75rem;padding:.3rem .5rem;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink2);margin-left:auto;}
+  .hint{font-size:.7rem;color:var(--muted);margin-top:.6rem;}
+  .status{font-size:.8rem;color:var(--ink2);margin-bottom:1rem;}
+  .status strong{color:var(--amber);font-size:1rem;}
+
+  .results{list-style:none;}
+  .result{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--cc,var(--amber));border-radius:4px;padding:.9rem 1rem;margin-bottom:.8rem;}
+  .result-meta{display:flex;flex-wrap:wrap;gap:.3rem .7rem;font-size:.7rem;color:var(--muted);margin-bottom:.35rem;align-items:center;}
+  .result h3{font-size:.95rem;line-height:1.5;margin-bottom:.35rem;}
+  .result h3 a{color:var(--ink);text-decoration:none;}
+  .result h3 a:hover{color:var(--blue);text-decoration:underline;}
+  .snippet{font-size:.8rem;line-height:1.75;color:var(--ink2);}
+  .result-links{margin-top:.5rem;font-size:.72rem;display:flex;gap:1rem;flex-wrap:wrap;}
+  .result-links a{color:var(--blue);}
+  mark{background:var(--mark);color:inherit;padding:0 .1em;border-radius:2px;}
+  .more{display:block;margin:1rem auto;font:inherit;font-size:.8rem;padding:.5rem 1.2rem;border:1px solid var(--rule);background:#fff;border-radius:4px;cursor:pointer;}
+  .noresult{padding:1.5rem;text-align:center;color:var(--muted);font-size:.85rem;background:var(--card);border:1px dashed var(--rule);border-radius:4px;}
+
+  .cat{display:inline-block;font-size:.62rem;font-weight:700;color:#fff;padding:.1rem .45rem;border-radius:3px;margin-right:.5rem;vertical-align:.1em;background:var(--muted);flex-shrink:0;}
+  .cat-文化{background:#8C2D19;} .cat-ビール{background:#B8860B;} .cat-教育{background:#2E6B8C;} .cat-政治{background:#1F3A5F;} .cat-哲学{background:#5B3A8C;} .cat-ビジネス{background:#1E6B4A;} .cat-科学{background:#0F7C8C;} .cat-ライフ{background:#B5476B;}
+
+  /* ── 月別一覧 ── */
+  .summary-line{font-size:.75rem;color:var(--muted);margin-bottom:1rem;}
+  details.month{background:var(--card);border:1px solid var(--rule);border-radius:6px;margin-bottom:1rem;overflow:hidden;}
+  .month-head{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.8rem;padding:1rem 1.1rem;background:var(--ink);color:#fff;}
+  .month-head::-webkit-details-marker{display:none;}
+  .month-head::before{content:'▸';color:var(--amber2);transition:transform .15s;display:inline-block;}
+  details.month[open] > .month-head::before{transform:rotate(90deg);}
+  .month-name{font-family:'Playfair Display','Noto Sans JP',serif;font-size:1.2rem;font-weight:700;}
+  .month-meta{font-size:.7rem;color:rgba(255,255,255,.55);margin-left:auto;}
+  ul.issues{list-style:none;}
+  li.issue + li.issue{border-top:1px solid var(--rule);}
+  li.issue summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;padding:.8rem 1.1rem;font-size:.88rem;font-weight:500;color:var(--ink2);}
+  li.issue summary::-webkit-details-marker{display:none;}
+  li.issue summary::before{content:'📰';}
+  li.issue summary:hover{background:var(--paper);}
+  li.issue .label{flex:1;}
+  li.issue .count{font-size:.7rem;color:var(--muted);}
+  li.issue summary::after{content:'＋';color:var(--amber);font-weight:700;}
+  li.issue details[open] summary::after{content:'－';}
+  ol.heads{list-style:none;padding:0 1.1rem .4rem 2.9rem;}
+  ol.heads li{padding:.35rem 0;font-size:.8rem;line-height:1.55;display:flex;align-items:baseline;}
+  ol.heads a{color:var(--ink2);text-decoration:none;}
+  ol.heads a:hover{color:var(--blue);text-decoration:underline;}
+  .open-issue{display:inline-block;margin:0 1.1rem .9rem 2.9rem;font-size:.75rem;color:var(--blue);}
+  .empty{color:var(--muted);font-size:.85rem;}
+
+  .back{margin-top:2rem;font-size:.8rem;}
+  .back a{color:var(--blue);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;}
+  .back a:hover{color:var(--amber);}
+  footer{background:var(--ink);color:rgba(255,255,255,.3);text-align:center;padding:1.5rem;font-size:.68rem;line-height:1.8;}
+  footer strong{color:var(--amber2);}
+  [hidden]{display:none !important;}
+  @media(max-width:480px){
+    main{padding:1.25rem 1rem 3rem;}
+    .search{position:static;}
+    .filters select{margin-left:0;}
+    ol.heads{padding-left:1.1rem;}
+    .open-issue{margin-left:1.1rem;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">ドイツ最新事情マガジン</p>
+  <h1>DEUTSCHLAND DAILY</h1>
+  <div class="rule"></div>
+  <p class="subtitle">バックナンバー</p>
+</header>
+<main>
+  <section class="search" role="search">
+    <div class="search-row">
+      <input type="search" id="q" placeholder="キーワードで記事を検索（例：ベルリン、大学、オクトーバーフェスト）" autocomplete="off" aria-label="記事を検索">
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip" type="button" data-cat="" aria-pressed="true">すべて</button>
+      <button class="chip" type="button" data-cat="文化" aria-pressed="false">🎭 文化</button>
+      <button class="chip" type="button" data-cat="ビール" aria-pressed="false">🍺 ビール</button>
+      <button class="chip" type="button" data-cat="教育" aria-pressed="false">🎓 教育</button>
+      <button class="chip" type="button" data-cat="政治" aria-pressed="false">🏛 政治</button>
+      <button class="chip" type="button" data-cat="哲学" aria-pressed="false">💭 哲学</button>
+      <button class="chip" type="button" data-cat="ビジネス" aria-pressed="false">💼 ビジネス</button>
+      <button class="chip" type="button" data-cat="科学" aria-pressed="false">🔬 科学</button>
+      <button class="chip" type="button" data-cat="ライフ" aria-pressed="false">🌿 ライフ</button>
+      <select id="month" aria-label="月で絞り込み"><option value="">すべての月</option><option value="202612">2026年12月</option></select>
+    </div>
+    <p class="hint">見出し・本文・編集部の考察・出典・地域から検索します。スペース区切りで複数語のAND検索ができます。</p>
+  </section>
+
+  <section id="search-results" hidden>
+    <p class="section-label">Search</p>
+    <p class="status" id="status"></p>
+    <ol class="results" id="results"></ol>
+    <button class="more" id="more" type="button" hidden>さらに表示</button>
+  </section>
+
+  <section id="archive-list">
+    <p class="section-label">Archive — 月別</p>
+    <p class="summary-line">2026年12月3日〜2026年12月3日・全1号・6記事</p>
+    <details class="month" open><summary class="month-head"><span class="month-name">2026年12月</span><span class="month-meta">1号・6記事</span></summary><ul class="issues"><li class="issue"><details><summary><span class="label">12月3日（木）号</span><span class="count">6本</span></summary><ol class="heads"><li><a href="archive/deutschland_daily_20261203.html#article-1"><span class="cat cat-ビジネス">ビジネス</span>フォード、2028年までにケルンでの乗用車生産を終了　2300人分の雇用削減</a></li><li><a href="archive/deutschland_daily_20261203.html#article-2"><span class="cat cat-政治">政治</span>連邦内閣、「Eタイプ建築」法案を閣議決定　快適基準を緩め建設費10〜15％減へ</a></li><li><a href="archive/deutschland_daily_20261203.html#article-3"><span class="cat cat-科学">科学</span>フラウンホーファーIZFP、老朽橋を常時監視する4種のセンサー技術を開発</a></li><li><a href="archive/deutschland_daily_20261203.html#article-4"><span class="cat cat-ビール">ビール</span>ビール産業がドイツで31万7000人超の雇用を支える　欧州全体では210万人</a></li><li><a href="archive/deutschland_daily_20261203.html#article-5"><span class="cat cat-文化">文化</span>ベルリン国際映画祭2027、審査員長にウィレム・デフォー　2月10日開幕</a></li><li><a href="archive/deutschland_daily_20261203.html#article-6"><span class="cat cat-教育">教育</span>ドイツ教員賞2026、11州と在外校の21件を表彰　成績評価なしの「ロケット学級」も</a></li></ol><a class="open-issue" href="archive/deutschland_daily_20261203.html">この号を開く →</a></details></li>
+</ul></details>
+
+  </section>
+
+  <p class="back"><a href="index.html">← 最新号に戻る</a></p>
+</main>
+<footer>
+  <p><strong>DEUTSCHLAND DAILY</strong> — ドイツの今を毎朝6本、日独交流の視点から</p>
+</footer>
+<script>
+(function () {
+  var DATA = null;
+  var WD = ['日','月','火','水','木','金','土'];
+  var PAGE = 30;
+  var $q = document.getElementById('q'), $month = document.getElementById('month');
+  var $res = document.getElementById('results'), $status = document.getElementById('status');
+  var $sec = document.getElementById('search-results'), $list = document.getElementById('archive-list');
+  var $more = document.getElementById('more');
+  var state = { cat: '', shown: PAGE };
+
+  // 全角/半角・大文字/小文字の違いを吸収
+  function norm(s) { return (s || '').normalize('NFKC').toLowerCase(); }
+
+  function esc(s) {
+    return (s || '').replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function highlight(s, terms) {
+    var out = esc(s);
+    if (!terms.length) return out;
+    var re = new RegExp('(' + terms.map(function (t) { return reEsc(esc(t)); }).join('|') + ')', 'gi');
+    return out.replace(re, '<mark>$1</mark>');
+  }
+  function snippet(a, terms) {
+    var src = (a.b + '\n' + a.an).replace(/\n/g, ' ');
+    if (!terms.length) return src.slice(0, 120) + (src.length > 120 ? '…' : '');
+    var n = norm(src), pos = -1;
+    for (var i = 0; i < terms.length && pos < 0; i++) pos = n.indexOf(terms[i]);
+    if (pos < 0) return a.k || src.slice(0, 120) + '…';
+    var start = Math.max(0, pos - 50), end = Math.min(src.length, pos + 90);
+    return (start > 0 ? '…' : '') + src.slice(start, end) + (end < src.length ? '…' : '');
+  }
+  function dateLabel(d) {
+    var dt = new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8));
+    return dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月' + dt.getDate() + '日（' + WD[dt.getDay()] + '）号';
+  }
+  var COLORS = {'文化':'#8C2D19','ビール':'#B8860B','教育':'#2E6B8C','政治':'#1F3A5F','哲学':'#5B3A8C','ビジネス':'#1E6B4A','科学':'#0F7C8C','ライフ':'#B5476B'};
+
+  function run(keepShown) {
+    var raw = $q.value.trim();
+    var terms = norm(raw).split(/\s+/).filter(Boolean);
+    var month = $month.value, cat = state.cat;
+    var active = terms.length || month || cat;
+    $sec.hidden = !active; $list.hidden = !!active;
+    if (!keepShown) state.shown = PAGE;
+    syncUrl(raw, cat, month);
+    if (!active) return;
+    if (!DATA) { $status.textContent = '検索データを読み込み中…'; $res.innerHTML = ''; $more.hidden = true; return; }
+
+    var hits = DATA.filter(function (a) {
+      if (cat && a.c !== cat) return false;
+      if (month && a.d.slice(0, 6) !== month) return false;
+      for (var i = 0; i < terms.length; i++) if (a._t.indexOf(terms[i]) < 0) return false;
+      return true;
+    });
+    // 見出しに含まれる記事を優先し、その中では新しい号順
+    hits.sort(function (x, y) {
+      var hx = terms.every(function (t) { return norm(x.h).indexOf(t) >= 0; }) ? 1 : 0;
+      var hy = terms.every(function (t) { return norm(y.h).indexOf(t) >= 0; }) ? 1 : 0;
+      return (hy - hx) || (y.d.localeCompare(x.d)) || (x.r - y.r);
+    });
+    var issuesHit = {};
+    hits.forEach(function (a) { issuesHit[a.d] = 1; });
+    $status.innerHTML = hits.length
+      ? '<strong>' + hits.length + '</strong> 件の記事（' + Object.keys(issuesHit).length + '号）が見つかりました'
+      : '';
+    if (!hits.length) {
+      $res.innerHTML = '<li class="noresult">該当する記事が見つかりませんでした。<br>別のキーワードや、カテゴリ・月の絞り込みを外してお試しください。</li>';
+      $more.hidden = true;
+      return;
+    }
+    var termsRaw = raw.split(/\s+/).filter(Boolean);
+    var hlTerms = termsRaw.concat(termsRaw.map(function (t) { return t.normalize('NFKC'); }));
+    $res.innerHTML = hits.slice(0, state.shown).map(function (a) {
+      var link = 'archive/' + a.f + '#' + a.a;
+      var meta = [
+        '<span class="cat cat-' + esc(a.c) + '">' + esc(a.c) + '</span>',
+        '<span>' + dateLabel(a.d) + '</span>',
+        a.src ? '<span>' + highlight(a.src, hlTerms) + '</span>' : '',
+        a.co ? '<span>' + highlight(a.co, hlTerms) + '</span>' : ''
+      ].join('');
+      return '<li class="result" style="--cc:' + (COLORS[a.c] || 'var(--amber)') + '">' +
+        '<div class="result-meta">' + meta + '</div>' +
+        '<h3><a href="' + link + '">' + highlight(a.h, hlTerms) + '</a></h3>' +
+        '<p class="snippet">' + highlight(snippet(a, terms), hlTerms) + '</p>' +
+        '<p class="result-links"><a href="' + link + '">この号で読む →</a>' +
+        (a.u ? '<a href="' + esc(a.u) + '" target="_blank" rel="noopener">オリジナル記事 ↗</a>' : '') +
+        '</p></li>';
+    }).join('');
+    $more.hidden = hits.length <= state.shown;
+    $more.textContent = 'さらに表示（残り ' + (hits.length - state.shown) + ' 件）';
+  }
+
+  function syncUrl(q, cat, month) {
+    try {
+      var p = new URLSearchParams();
+      if (q) p.set('q', q);
+      if (cat) p.set('cat', cat);
+      if (month) p.set('m', month);
+      var s = p.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+    } catch (e) {}
+  }
+  function setCat(cat) {
+    state.cat = cat;
+    document.querySelectorAll('#filters .chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.cat === cat));
+    });
+  }
+
+  var timer;
+  $q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { run(); }, 120); });
+  $month.addEventListener('change', function () { run(); });
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    setCat(b.dataset.cat); run();
+  });
+  $more.addEventListener('click', function () { state.shown += PAGE; run(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== $q) { e.preventDefault(); $q.focus(); }
+    if (e.key === 'Escape' && document.activeElement === $q) { $q.value = ''; run(); }
+  });
+
+  // URL の ?q=…&cat=…&m=… から検索状態を復元（検索結果を共有できる）
+  var p = new URLSearchParams(location.search);
+  $q.value = p.get('q') || '';
+  if (p.get('cat')) setCat(p.get('cat'));
+  if (p.get('m')) $month.value = p.get('m');
+  run();
+
+  fetch('archive/search-index.json?v=20261203')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      d.forEach(function (a) { a._t = norm([a.h, a.k, a.src, a.co, a.b, a.an].join('\n')); });
+      DATA = d; run(true);
+    })
+    .catch(function () {
+      DATA = [];
+      $status.textContent = '検索データを読み込めませんでした。ページを再読み込みしてください。';
+    });
+})();
+</script>
+</body>
+</html>
