@@ -1,0 +1,97 @@
+name: 🇩🇪 DEUTSCHLAND DAILY 毎朝自動発行
+
+on:
+  schedule:
+    - cron: '10 22 * * *'  # 日本時間 毎朝7:10（予備。通常は6:55のクラウドタスクが手動起動する）
+  workflow_dispatch:
+
+# 予約起動と遅れて動く cron が重なっても順番に実行する（重複配信防止）
+concurrency:
+  group: deutschland-daily-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 毎朝のクラウドタスク（Claude）が docs/index.html に用意した号を、そのまま配信する。
+      # 日付が今日でなければ配信を止める（赤く失敗表示される）が、デプロイは続ける。
+      - name: 📬 準備済みの号をメール配信
+        continue-on-error: true
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_RECIPIENTS: ${{ secrets.MAIL_RECIPIENTS }}
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: python deutschland_daily.py --mail-only
+
+      - name: 📮 配信記録をコミット（重複配信防止用）
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- output/mail_sent_log.json)" ]; then
+            git add output/mail_sent_log.json
+            git commit -m "📮 配信記録を更新 (${{ github.run_id }})"
+            git push
+          else
+            echo "配信記録に変更なし"
+          fi
+
+      - name: 📚 今号をバックナンバーとして保存・コミット
+        continue-on-error: true
+        run: |
+          python - <<'EOF'
+          import re, shutil, pathlib
+          html = pathlib.Path("docs/index.html").read_text(encoding="utf-8")
+          if "見本号" in html:
+              raise SystemExit("見本号のためバックナンバーには保存しません")
+          m = re.search(r"<title>[^<]*?(\d{4})年(\d{1,2})月(\d{1,2})日", html)
+          if not m:
+              raise SystemExit("docs/index.html の <title> から日付を読み取れませんでした")
+          name = f"deutschland_daily_{int(m[1]):04d}{int(m[2]):02d}{int(m[3]):02d}.html"
+          pathlib.Path("docs/archive").mkdir(parents=True, exist_ok=True)
+          shutil.copyfile("docs/index.html", f"docs/archive/{name}")
+          print(f"バックナンバー保存: {name}")
+          EOF
+          python generate_archive.py
+          git add docs/archive docs/archive.html
+          if git diff --cached --quiet; then
+            echo "バックナンバーに変更なし"
+          else
+            git commit -m "📚 バックナンバーを更新 (${{ github.run_id }})"
+            git pull --rebase
+            git push
+          fi
+
+      - name: 静的ページをコピー
+        run: |
+          cp subscribe.html docs/subscribe.html
+          cp admin.html docs/admin.html
+
+      - name: アーカイブ一覧ページを生成
+        run: python generate_archive.py
+
+      - name: GitHub Pages へデプロイ
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          commit_message: "🇩🇪 ${{ github.run_id }} DEUTSCHLAND DAILY 自動更新"

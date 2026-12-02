@@ -1,0 +1,7 @@
+name = "deutschland-daily-api"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+[[kv_namespaces]]
+binding = "SUBSCRIBERS"
+id = "REPLACE_WITH_NEW_KV_ID"
