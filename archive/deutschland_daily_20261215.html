@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEUTSCHLAND DAILY — 2026年12月15日（Tue）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber:   #C9A227;
+            --amber2:  #FFCC00;
+            --ink:     #141414;
+            --ink2:    #2E2E2E;
+            --muted:   #6B6B6B;
+            --paper:   #F7F6F3;
+            --card:    #FFFFFF;
+            --rule:    #D9D5CC;
+            --blue:    #9B1C1C;
+            --blue-bg: #FBF3F0;
+            --nav-h:   52px;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { font-size:17px; scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 8px); }
+        body {
+            font-family:'Noto Serif JP',Georgia,serif;
+            background:var(--paper);
+            color:var(--ink);
+            line-height:1.9;
+            -webkit-font-smoothing:antialiased;
+        }
+
+        /* ════ MASTHEAD ════ */
+        .masthead {
+            background:var(--ink);
+            color:#fff;
+            padding:2.2rem 1.5rem 1.6rem;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .masthead::before {
+            content:'';
+            position:absolute; inset:0;
+            background:repeating-linear-gradient(
+                90deg,
+                rgba(255,204,0,.05) 0px, rgba(255,204,0,.05) 1px,
+                transparent 1px, transparent 60px
+            );
+            pointer-events:none;
+        }
+        .masthead-eyebrow {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.65rem;
+            letter-spacing:.35em;
+            color:var(--amber2);
+            text-transform:uppercase;
+            margin-bottom:.8rem;
+        }
+        .masthead-title {
+            font-family:'Playfair Display','Noto Serif JP',serif;
+            font-size:clamp(2.8rem,8vw,5.5rem);
+            font-weight:900;
+            letter-spacing:.06em;
+            color:#fff;
+            line-height:1;
+            text-shadow:0 2px 24px rgba(255,204,0,.25);
+        }
+        .masthead-rule {
+            border:none;
+            height:1px;
+            background:linear-gradient(90deg,transparent,var(--amber),transparent);
+            margin:.9rem auto;
+            width:min(480px,80%);
+        }
+        .masthead-meta {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.68rem;
+            color:rgba(255,255,255,.55);
+            display:flex;
+            justify-content:center;
+            gap:1.5rem;
+            flex-wrap:wrap;
+        }
+        .masthead-meta span { display:flex; align-items:center; gap:.35rem; }
+        .masthead-editor {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            color:rgba(255,255,255,.65);
+            letter-spacing:.05em;
+            margin-bottom:.6rem;
+        }
+        .masthead-tagline {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            color:rgba(255,255,255,.4);
+            margin-top:.7rem;
+            letter-spacing:.08em;
+        }
+
+        /* ════ GREETING ════ */
+        .greeting-band {
+            background:var(--paper);
+            border-bottom:1px solid var(--rule);
+            padding:1.2rem var(--side);
+            max-width:var(--max-w);
+            margin:0 auto;
+            width:100%;
+        }
+        .greeting-text {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.88rem;
+            color:var(--ink2);
+            line-height:1.8;
+            margin-bottom:.3rem;
+        }
+        .greeting-link {
+            margin-top:.6rem;
+            font-size:.82rem;
+        }
+        .greeting-link a {
+            color:var(--amber);
+            text-decoration:none;
+            border-bottom:1px solid currentColor;
+            padding-bottom:1px;
+        }
+        .greeting-link a:hover { color:var(--ink); }
+
+        /* ════ NAV ════ */
+        .category-nav {
+            background:var(--ink);
+            border-top:1px solid #2a2a2a;
+            height:var(--nav-h);
+            display:flex;
+            align-items:stretch;
+            justify-content:center;
+            position:sticky;
+            top:0;
+            z-index:200;
+            box-shadow:0 2px 12px rgba(0,0,0,.4);
+        }
+        .nav-filter, .nav-archive {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            font-weight:700;
+            letter-spacing:.1em;
+            color:rgba(255,255,255,.5);
+            text-decoration:none;
+            padding:0 1.1rem;
+            display:flex;
+            align-items:center;
+            gap:.45rem;
+            border:none;
+            background:none;
+            cursor:pointer;
+            position:relative;
+            transition:color .2s;
+            white-space:nowrap;
+        }
+        .nav-filter::after {
+            content:'';
+            position:absolute;
+            bottom:0; left:50%; right:50%;
+            height:2px;
+            background:var(--amber2);
+            transition:left .2s, right .2s;
+        }
+        .nav-filter:hover, .nav-archive:hover { color:rgba(255,255,255,.9); }
+        .nav-filter.active { color:#fff; }
+        .nav-filter.active::after { left:0; right:0; }
+        .nav-dot {
+            width:7px; height:7px;
+            border-radius:50%;
+            flex-shrink:0;
+        }
+        .nav-badge {
+            font-size:.6rem;
+            background:rgba(255,255,255,.12);
+            color:rgba(255,255,255,.5);
+            border-radius:9px;
+            padding:.05rem .42rem;
+            font-weight:500;
+        }
+        .nav-filter.active .nav-badge {
+            background:var(--amber);
+            color:#fff;
+        }
+        .nav-sep {
+            width:1px;
+            background:rgba(255,255,255,.1);
+            align-self:center;
+            height:60%;
+            flex-shrink:0;
+        }
+        .nav-archive {
+            border-left:1px solid rgba(255,255,255,.1);
+            margin-left:.5rem;
+            padding-left:1.2rem;
+            color:var(--amber2);
+            opacity:.8;
+        }
+        .nav-archive:hover { opacity:1; }
+
+        /* ════ MAIN ════ */
+        main {
+            max-width:760px;
+            margin:0 auto;
+            padding:2.8rem 1.5rem 5rem;
+        }
+        .section-heading {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.65rem;
+            font-weight:700;
+            letter-spacing:.28em;
+            text-transform:uppercase;
+            color:var(--amber);
+            border-bottom:1px solid var(--rule);
+            padding-bottom:.6rem;
+            margin-bottom:2.2rem;
+            display:flex;
+            align-items:center;
+            gap:.6rem;
+        }
+        .section-heading::before {
+            content:''; display:block;
+            width:18px; height:2px; background:var(--amber);
+        }
+
+        /* ════ ARTICLE ════ */
+        .article {
+            background:var(--card);
+            border-left:4px solid var(--cat-color, var(--muted));
+            border-radius:0 4px 4px 0;
+            padding:1.8rem 2rem 1.6rem;
+            margin-bottom:1.6rem;
+            box-shadow:0 1px 4px rgba(0,0,0,.06);
+            transition:opacity .25s, transform .25s;
+        }
+        .article.hidden {
+            display:none;
+        }
+        .article-kicker {
+            display:flex;
+            align-items:center;
+            gap:.6rem;
+            margin-bottom:.7rem;
+        }
+        .article-rank {
+            font-family:'Playfair Display',serif;
+            font-size:1.7rem;
+            font-weight:900;
+            color:var(--rule);
+            line-height:1;
+            min-width:2rem;
+        }
+        .article-category {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.62rem;
+            font-weight:700;
+            letter-spacing:.15em;
+            color:#fff;
+            background:var(--cat-color, var(--muted));
+            padding:.18rem .65rem;
+            border-radius:2px;
+        }
+        .article-popularity { margin-left:auto; font-size:.75rem; color:var(--amber2); }
+        .article-headline {
+            font-family:'Noto Serif JP',serif;
+            font-size:1.3rem;
+            font-weight:700;
+            line-height:1.55;
+            color:var(--ink);
+            margin-bottom:.6rem;
+        }
+        .article-deck {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.85rem;
+            font-weight:500;
+            color:var(--ink2);
+            border-left:3px solid var(--amber);
+            padding-left:.75rem;
+            margin-bottom:.85rem;
+            line-height:1.65;
+        }
+        .article-byline {
+            display:flex;
+            gap:1rem;
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.68rem;
+            color:var(--muted);
+            padding-bottom:.75rem;
+            border-bottom:1px solid var(--rule);
+            margin-bottom:1.1rem;
+            flex-wrap:wrap;
+        }
+        .article-body p {
+            font-size:.95rem;
+            line-height:1.95;
+            color:#2E2E2E;
+            margin-bottom:1.1em;
+            text-align:justify;
+        }
+        .article-body p:last-child { margin-bottom:0; }
+        .analysis {
+            background:var(--blue-bg);
+            border-left:3px solid var(--blue);
+            padding:.9rem 1.1rem;
+            margin-top:1.3rem;
+            border-radius:0 3px 3px 0;
+        }
+        .analysis-label {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.62rem;
+            font-weight:700;
+            letter-spacing:.18em;
+            text-transform:uppercase;
+            color:var(--blue);
+            display:block;
+            margin-bottom:.4rem;
+        }
+        .analysis p {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.82rem;
+            line-height:1.85;
+            color:#2a1a1a;
+        }
+        .article-source {
+            margin-top:1.1rem;
+            font-family:'Noto Sans JP',sans-serif;
+        }
+        .article-source a {
+            font-size:.72rem;
+            color:var(--blue);
+            text-decoration:none;
+            border-bottom:1px solid currentColor;
+            padding-bottom:1px;
+            opacity:.8;
+        }
+        .article-source a:hover { opacity:1; color:var(--amber); }
+
+        /* ── no-results ── */
+        .no-results {
+            text-align:center;
+            padding:3rem;
+            color:var(--muted);
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.85rem;
+            display:none;
+        }
+
+        /* ════ FOOTER ════ */
+        .site-footer {
+            background:var(--ink);
+            color:rgba(255,255,255,.35);
+            text-align:center;
+            padding:2.5rem 1rem;
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.7rem;
+            line-height:2;
+        }
+        .site-footer strong { color:var(--amber2); }
+        .footer-links { margin-top:.6rem; display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; }
+        .footer-links a { color:rgba(255,255,255,.45); text-decoration:none; }
+        .footer-links a:hover { color:var(--amber2); }
+
+        /* ════ RESPONSIVE ════ */
+        @media(max-width:600px) {
+            html { font-size:15px; }
+            main { padding:1.8rem 1rem 3.5rem; }
+            .article { padding:1.3rem 1.2rem 1.2rem; }
+            .article-headline { font-size:1.15rem; }
+            .nav-filter, .nav-archive { padding:0 .7rem; font-size:.65rem; }
+            .nav-badge { display:none; }
+        }
+        /* 国旗3色のライン */
+        .flag-bar { display:flex; height:5px; }
+        .flag-bar span { flex:1; }
+        .nav-scroll { overflow-x:auto; justify-content:flex-start; }
+        @media(min-width:900px) { .nav-scroll { justify-content:center; } }
+    </style>
+</head>
+<body>
+
+    <header class="masthead" style="background-color:#141414;">
+        <p class="masthead-eyebrow" style="color:#FFCC00;">ドイツ最新事情マガジン — 日独交流の視点から</p>
+        <h1 class="masthead-title" style="color:#ffffff;">DEUTSCHLAND DAILY</h1>
+        <div class="masthead-rule" style="background-color:#C9A227;"></div>
+        <p class="masthead-editor" style="color:rgba(255,255,255,.65);">✍ 編集　DEUTSCHLAND DAILY 編集部</p>
+        <div class="masthead-meta">
+            <span style="color:rgba(255,255,255,.55);">📅 2026年12月15日（Tue） 発行</span>
+            <span style="color:rgba(255,255,255,.55);">🇩🇪 文化・ビール・教育・政治・哲学・ビジネス・科学・ライフ 6本</span>
+            <span style="color:rgba(255,255,255,.55);">✦ Powered by Claude AI</span>
+        </div>
+        <p class="masthead-tagline" style="color:rgba(255,255,255,.4);">ドイツの今を、日本と地域の未来につなぐ毎朝の情報誌</p>
+    </header>
+    <div class="flag-bar"><span style="background-color:#000000;"></span><span style="background-color:#DD0000;"></span><span style="background-color:#FFCC00;"></span></div>
+
+    <div class="greeting-band">
+        <p class="greeting-text">おはようございます。DEUTSCHLAND DAILY 編集部です。</p>
+        <p class="greeting-text">ドイツの現地メディアや公式発表から、今日知っておきたいニュースを6本選び、日本語で要約しました。各記事には、日独の文化交流と国際的な未来を見すえた編集部の考察を添えています。</p>
+        <p class="greeting-link"><a href="https://tsukasabbb.github.io/deutschland_daily/">▶ 最新号をブラウザで読む　https://tsukasabbb.github.io/deutschland_daily/</a></p>
+    </div>
+
+    <nav class="category-nav nav-scroll" aria-label="カテゴリフィルター" style="background-color:#141414;">
+        <button class="nav-filter active" onclick="filter(this,'all')" style="color:#ffffff;">
+            <span class="nav-dot" style="background-color:#888"></span>すべて
+            <span class="nav-badge" style="background-color:#C9A227;color:#ffffff;">6</span>
+        </button>
+        <span class="nav-sep" style="background-color:rgba(255,255,255,.15);"></span>
+        <button class="nav-filter" onclick="filter(this,'文化')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#8C2D19"></span>文化
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ビール')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#B8860B"></span>ビール
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'教育')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#2E6B8C"></span>教育
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'政治')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#1F3A5F"></span>政治
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'哲学')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#5B3A8C"></span>哲学
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ビジネス')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#1E6B4A"></span>ビジネス
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'科学')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#0F7C8C"></span>科学
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ライフ')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#B5476B"></span>ライフ
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <span class="nav-sep" style="background-color:rgba(255,255,255,.15);"></span>
+        <a class="nav-archive" href="https://tsukasabbb.github.io/deutschland_daily/archive.html" target="_blank" rel="noopener" style="color:#FFCC00;">📚 バックナンバー</a>
+    </nav>
+
+    <main>
+        <p class="section-heading">Heute aus Deutschland — Top 6</p>
+
+        <article class="article" id="article-1" data-category="政治" style="--cat-color:#1F3A5F">
+            <div class="article-kicker">
+                <span class="article-rank">01</span>
+                <span class="article-category">🏛 政治</span>
+                <span class="article-popularity">⭐⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">借家法改革の専門家委員会、約30項目の提言を公表　「暴利家賃」の基準を比較家賃の30％超に、自己使用を理由とする退去要求は「主たる住居」に限定</h2>
+            <p class="article-deck">家主団体と借家人団体、労働組合など約20人が議論を重ね、一括での実施を求めた。フービッヒ法相は提言をもとに法案をまとめる考えだ。</p>
+            <div class="article-byline">
+                <span>ZDFheute</span>
+                <span>ドイツ(ベルリン)</span>
+                <span>発表日: 2026年12月14日</span>
+            </div>
+            <div class="article-body">
+                <p>ドイツ連邦司法省の委託を受けた借家法改革の専門家委員会が12月14日、約30項目の提言をまとめ、シュテファニー・フービッヒ司法相（SPD）が内容を公表した。委員会はCDU/CSUとSPDの連立協定にもとづいて設けられ、住宅業界、借家人団体、労働組合の代表ら約20人で構成される。フービッヒ氏は利害の異なる関係者の合意について「当然のことではなかった」と述べた。委員会は提言を一つのパッケージとして実施するよう求めている。</p>
+                <p>柱の一つは「暴利家賃（ヴーハーミーテ）」への対策である。現行法では、住宅が不足する地域で家主が借り手の弱い立場につけ込み、地域の比較家賃を20％超上回る家賃をとった場合に最大5万ユーロの過料を科せるが、「つけ込み」の立証が難しく、ほとんど適用されてこなかった。委員会はこの立証要件をなくす一方、家主側に配慮して基準を比較家賃の「20％超」から「30％超」に引き上げるよう提案した。家主が自分で住むことを理由とする退去要求（自己使用）は、家主が「主たる住居」として住む場合に限り、別荘としての利用は認めない。又貸しは期限付きで、借家人が戻る意思がある場合に限るとし、利益を生む商売にはさせない。一方、家賃の上昇を新規契約時に比較家賃の10％までに抑える「家賃ブレーキ」違反への過料新設では合意できず、借家人団体やドイツ労働総同盟（DGB）は必要だと主張し、家主・不動産団体は強く反対した。フービッヒ氏は提言をもとに法案を作成する方針で、短期賃貸や家具付き住宅をめぐる政府の第1弾の改正案は、近く連邦議会で最終採決される見通しだ。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>人口の約半分が賃貸住宅に暮らすといわれるドイツでは、借家人の保護と家主の権利の調整が大きな政治課題であり、利害の対立する団体が一つの委員会で合意をめざす手法そのものが注目に値する。政策の是非には立ち入らないが、異なる立場の当事者が同じ机で議論し、妥協点を探るプロセスは、日本の地域づくりにも示唆を与える。岩手から留学や研修でドイツに渡る若者にとって、住まい探しは最初の関門でもある。日独の住宅事情や暮らしのルールを互いに紹介し合うことは、人の交流を支える身近で実用的な取り組みになるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.zdfheute.de/politik/deutschland/mieten-kosten-eigenbedarf-rechtslage-kommission-100.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-2" data-category="ビジネス" style="--cat-color:#1E6B4A">
+            <div class="article-kicker">
+                <span class="article-rank">02</span>
+                <span class="article-category">💼 ビジネス</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ifo経済研究所、2026年の成長率見通しを1.2％に下方修正　2027年の物価上昇率は3.3％と予測、雇用の回復は2028年から</h2>
+            <p class="article-deck">高いエネルギー価格が消費を冷やす一方、財政出動とAIブームに伴う海外需要が景気を支える。チーフエコノミストは「回復は途切れていない」と語った。</p>
+            <div class="article-byline">
+                <span>ZDFheute</span>
+                <span>ドイツ(バイエルン州ミュンヘン)</span>
+                <span>発表日: 2026年12月14日</span>
+            </div>
+            <div class="article-body">
+                <p>ミュンヘンのifo経済研究所は12月14日、最新の景気予測を発表し、ドイツの国内総生産（GDP）の実質成長率を2026年が1.2％、2027年が1.1％、2028年が0.7％と見込んだ。秋の予測からそれぞれ0.2ポイント、0.1ポイント、0.1ポイントの下方修正となる。2026年第3四半期の成長は0.1％にとどまった。物価上昇率は2026年が2.7％、2027年が3.3％、2028年が2.6％と予測し、当面は落ち着かないとみている。就業者数は2026年に21万人減り、2027年も9万人減る見込みで、失業率は2027年に6.4％で横ばい、2028年に6.0％へ下がるとした。</p>
+                <p>ifoによると、高いエネルギー価格が家計の購買力を奪い、個人消費は弱いままである。製造業はエネルギー価格の再上昇や、長引く河川の低水位、自動車産業の生産の切り替えが重荷となっている。今年の回復は主に財政政策と、AIブームに関連した海外需要に支えられた「もろい土台」の上にあるが、2027年には投資を増やす企業が増え、機械工業の受注増もあって回復の裾野が広がると見込む。チーフエコノミストのティモ・ヴォルマースホイザー氏は「回復は途切れていない」と述べ、高齢化で潜在成長率が年0.2〜0.3％にとどまるなか、1％前後の成長は「まずまず」だと評価した。そのうえで、長く働く意欲を後押しする仕組みや、簡素でデジタルな行政といった改革がなければ成長は加速しないと指摘した。エッセンのRWI経済研究所も前週、見通しを引き下げている。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>エネルギー価格の高止まり、高齢化による潜在成長率の低さ、行政のデジタル化の遅れと、ドイツが抱える課題の多くは日本と驚くほど重なっている。だからこそ、両国の企業や自治体が成功例と失敗例を率直に共有する意義は大きい。岩手でも、ドイツとの取引や技術協力を持つ中小企業が少しずつ増えている。地域の経済団体がドイツの商工会議所などと情報交換の場を設け、人手不足や省エネへの取り組みを学び合うことが、両地域の将来の力になるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.zdfheute.de/wirtschaft/konjunktur-inflation-prognose-ifo-institut-100.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-3" data-category="文化" style="--cat-color:#8C2D19">
+            <div class="article-kicker">
+                <span class="article-rank">03</span>
+                <span class="article-category">🎭 文化</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ホロコースト記念館「ヤド・ヴァシェム」、イスラエル国外初の教育センターをミュンヘンに　ゼーダー州首相とダヤン館長が契約に署名</h2>
+            <p class="article-deck">ナチ党が結成された街の中心部、カロリーネン広場4番地に設ける。ドイツ全土と近隣諸国から訪れる人の学びの拠点をめざす。</p>
+            <div class="article-byline">
+                <span>ZDFheute</span>
+                <span>ドイツ(バイエルン州ミュンヘン)</span>
+                <span>発表日: 2026年12月14日</span>
+            </div>
+            <div class="article-body">
+                <p>イスラエルのホロコースト記念館「ヤド・ヴァシェム」とバイエルン州は12月14日、ミュンヘンに同館の教育センターを設けるための建設・運営に関する契約に署名した。ミュンヘン市内のプリンツ・カール宮殿で、マルクス・ゼーダー州首相（CSU）とヤド・ヴァシェムのダニ・ダヤン館長がそれぞれ署名した。ヤド・ヴァシェムがイスラエル国外に教育センターを置くのは初めてで、同館によると、ドイツ全土や近隣諸国からの来訪者のための中心的な拠点となる。</p>
+                <p>センターは市中心部のケーニヒス広場に近いカロリーネン広場4番地に設けられる。ヤド・ヴァシェムはミュンヘンを選んだ理由として、歴史的な意味、中心部という立地、既存のインフラを挙げた。近くにはナチズムの歴史を伝える「ナチ文書センター」があり、イスラエル総領事館も置かれ、警備体制もすでに整っている。ミュンヘンはナチ党（NSDAP）が結成された街で、ナチスはこの街を「運動の首都」と呼んだ。ゼーダー氏はX（旧ツイッター）に「ホロコーストの犯罪は決して忘れられてはならない」と投稿し、証言者が少なくなるなかで若い世代に知識を伝えることは永続的な責任だと述べた。開館時期や費用は明らかにされていない。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>加害の歴史を正面から見つめ、その記憶を次の世代へ手渡そうとするドイツの「想起の文化」は、戦後の国際社会でドイツが信頼を取り戻した土台でもある。証言者が少なくなるという課題は、戦争や震災の記憶をどう伝えるかという日本の問いとも重なる。岩手でも、東日本大震災の伝承施設が記憶を未来に伝える役割を担っている。日独の若者が互いの記憶の継承の現場を訪ね、語り合う交流は、平和と相互理解を育む確かな一歩になるはずだ。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.zdfheute.de/politik/deutschland/yad-vashem-gedenkstaette-muenchen-vertragsunterzeichnung-100.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-4" data-category="科学" style="--cat-color:#0F7C8C">
+            <div class="article-kicker">
+                <span class="article-rank">04</span>
+                <span class="article-category">🔬 科学</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">乳児のRSウイルス重症化、約80の遺伝子が関与か　ハノーファー医科大学などが解析、タンパク質「メンブラリン」がウイルスの増殖を抑える仕組みを解明</h2>
+            <p class="article-deck">重症の細気管支炎になった健康な乳児約100人の遺伝子を調べた。成果は英科学誌「ネイチャー・コミュニケーションズ」に掲載された。</p>
+            <div class="article-byline">
+                <span>ハノーファー医科大学（idw）</span>
+                <span>ドイツ(ニーダーザクセン州ハノーファー)</span>
+                <span>発表日: 2026年12月14日</span>
+            </div>
+            <div class="article-body">
+                <p>ハノーファー医科大学（MHH）は12月14日、ヘルムホルツ感染研究センターとMHHの共同研究機関TWINCORE、ハノーファー・ライプニッツ大学と共同で、RSウイルス（RSV）に感染した乳児が重症化する仕組みの一端を解明したと発表した。研究チームは、それまで健康だったのに重い細気管支炎を起こした乳児約100人について、5000を超える遺伝子の変異を解析した。特に、ウイルスと戦う免疫の伝達物質インターフェロンにかかわる遺伝子に注目し、6万人超の参照データベースと比べた結果、重症化に関連する可能性のある遺伝子を約80個突き止めた。</p>
+                <p>そのうちの一つが作るタンパク質「メンブラリン」を詳しく調べたところ、細胞内の小胞体のストレス応答を安定させることで肺の細胞の生存を助け、ウイルスの増殖を抑えていることがわかった。筆頭著者のジビレ・ハイト博士は「メンブラリンは、細胞が負荷にどう対処するか、そして細胞の中でどれだけウイルスが増えられるかに影響する」と説明する。RSVは冬に流行し、健康な大人や子どもでは軽症が多いが、乳幼児や高齢者では命にかかわることがある。世界保健機関（WHO）の推計では、5歳未満の子ども約360万人が毎年RSVで入院し、約10万人が亡くなっている。ドイツでは2024年からすべての新生児と乳児に抗体による予防を提供しているが、特別な治療薬はまだない。チームは成果が個人ごとの重症化の予測や合併症の早期発見に役立つとし、匿名化したデータを他の研究者が対話的に調べられるツール「INDIRA Visual Explorer」も公開した。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>RSウイルスは日本でも毎年冬に乳幼児の入院の大きな原因となっており、重症化の仕組みの解明は両国の子育て家庭に共通する関心事である。研究データを他の研究者が自由に調べられる形で公開する姿勢は、国境を越えた共同研究を促すドイツの科学の開かれた一面を示している。医療人材が限られる地域ほど、重症化の早期予測は大きな助けになる。岩手の医療・研究機関がドイツの研究者と知見を交わし、若い医師や研究者が相互に学ぶ機会が広がることを期待したい。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.idw-online.de/de/news882681" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-5" data-category="教育" style="--cat-color:#2E6B8C">
+            <div class="article-kicker">
+                <span class="article-rank">05</span>
+                <span class="article-category">🎓 教育</span>
+                <span class="article-popularity">⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">「生徒の意欲が先生の熱意を高める」　テュービンゲン大学、数学教員308人と生徒6401人の追跡データを分析</h2>
+            <p class="article-deck">熱意は先生から生徒へ一方通行で伝わるものではなかった。研究者は、熱意を「演じる」ことが燃え尽きの危険を高める可能性も指摘する。</p>
+            <div class="article-byline">
+                <span>テュービンゲン大学（idw）</span>
+                <span>ドイツ(バーデン＝ヴュルテンベルク州テュービンゲン)</span>
+                <span>発表日: 2026年12月14日</span>
+            </div>
+            <div class="article-body">
+                <p>テュービンゲン大学のヘクター教育実証研究所は12月14日、授業での教員の熱意と生徒の意欲の関係を調べた研究の成果を発表した。アレクサンダー・ユング博士とティム・フュッテラー博士らのチームは、バーデン＝ヴュルテンベルク州とバイエルン州の中等学校で集めた3つの大規模な追跡データを用い、5〜10年生の生徒6401人と数学教員308人を分析した。生徒は6〜12か月の間に何度か授業への興味や楽しさを答え、教員は授業中にどれだけ熱意を感じたかを答えた。成果は学術誌「エデュケーショナル・サイコロジー・レビュー」に掲載された。</p>
+                <p>分析の結果、生徒の興味や楽しさが、その後の教員の熱意の高まりにつながる関係がより強く表れた。ユング氏は「この関係は特に頑健だった」と述べる。一方、教員の熱意がその後の生徒の興味を高めるという逆向きの効果は、はっきりしなかった。教員の熱意は固定的な性格や技能ではなく、時間とともに変化するものだとみられる。研究者は、教員の感情の責任を生徒に負わせるものではないと強調したうえで、熱意を演じたり否定的な感情を抑えたりすることは「感情労働」の負担となり、ストレスや疲労を通じて長期的に燃え尽きの危険を高めるおそれがあると指摘した。フュッテラー氏は「生産的な授業の雰囲気は、教員の側だけでつくられるものではない」と語り、教員の熱意を育てる取り組みにも重要な視点だとしている。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>熱意は教える側から教わる側への一方通行ではなく、教室の中で互いに育て合うものだという知見は、教員の多忙や負担が課題となっている日本にも響く。教員に「熱意ある先生」を演じることを求めるのではなく、生徒とともに学びの雰囲気をつくるという発想は、教員の心の健康を守るうえでも大切だ。岩手とドイツの学校がオンラインで授業を交換したり、教員どうしが実践を語り合ったりすれば、両国の教室に新しい刺激が生まれるだろう。学び合う喜びを国境を越えて分かち合う交流を育てていきたい。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.idw-online.de/de/news882690" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-6" data-category="ビール" style="--cat-color:#B8860B">
+            <div class="article-kicker">
+                <span class="article-rank">06</span>
+                <span class="article-category">🍺 ビール</span>
+                <span class="article-popularity">⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ブラウンシュヴァイクの醸造所「ヴォルタース」、年末で醸造終了　ブランドはTCBグループが引き継ぎ、伝統のレシピは守る</h2>
+            <p class="article-deck">TCBは2027年1月1日付でブランド権などを取得し、同年のブランド400周年を祝う考え。醸造はグループ内の拠点に移る。</p>
+            <div class="article-byline">
+                <span>LEBENSMITTEL PRAXIS／about-drinks</span>
+                <span>ドイツ(ニーダーザクセン州ブラウンシュヴァイク)</span>
+                <span>発表日: 2026年12月9日</span>
+            </div>
+            <div class="article-body">
+                <p>ニーダーザクセン州ブラウンシュヴァイクの醸造所「ホーフブラウハウス・ヴォルタース」は12月31日で同地での醸造を終える。これまで醸造所を所有してきた地元の協同組合銀行フォルクスバンク・ブラヴォが明らかにしたもので、TCBグループ、フォルクスバンク・ブラヴォ、ヴォルタースの3者が12月3日に契約に署名した。TCBは2027年1月1日付で「ヴォルタース」のブランド権やその他の資産を引き継ぎ、生産はグループ内の適した拠点に移すが、元のレシピは守る。ヴォルタースは業績不振を受けて今夏、自己管理型の倒産手続きを申請していた。</p>
+                <p>TCBは、グループ内の各拠点で最大40人分の新たな職を提示しており、従業員はすでに応募できる。ブラウンシュヴァイクでヴォルタースのビールを引き続き飲めるようにし、地元の飲食店との契約やイベント用機材の提供を続けるほか、サッカークラブ「アイントラハト・ブラウンシュヴァイク」への支援も継続する。醸造所の敷地にあるイベント会場の活用や、コンサートシリーズの継続についても協議している。2027年にはブランドの400周年を祝う計画だ。フォルクスバンク・ブラヴォのカーステン・ユーバーシェア取締役は「ヴォルタースはブラウンシュヴァイクの一部だ」と述べ、TCBは「ヴォルタースがブラウンシュヴァイクの人々にとってどれほど大切か、私たちはわかっている」とコメントした。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>ビール消費の落ち込みが続くドイツで、約400年の歴史を持つ醸造所が醸造を終える一方、ブランドとレシピ、地域のお祭りやスポーツとの結びつきは残そうとしている点が印象深い。地元の銀行が最後まで担い手を探したことも、ビールが地域の誇りとして根づいていることを物語る。岩手にも、地域に愛されてきた酒蔵やクラフトビールの醸造所がある。造り手と地域が支え合ってきたドイツの経験から、伝統の味を次の世代につなぐ知恵を学び、醸造家どうしの交流を広げていきたい。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://lebensmittelpraxis.de/industrie-aktuell/getraenke/50679-braunschweiger-bier-brauerei-wolters-schliesst-tcb-gruppe-uebernimmt-die-marke.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+
+
+        <p class="no-results" id="no-results">該当する記事がありません</p>
+    </main>
+
+    <script>
+    function filter(btn, cat) {
+        document.querySelectorAll('.nav-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        let visible = 0;
+        document.querySelectorAll('article.article').forEach(a => {
+            const show = cat === 'all' || a.dataset.category === cat;
+            a.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+    }
+    </script>
+
+    <footer class="site-footer" style="background-color:#141414;">
+        <p style="color:rgba(255,255,255,.55);"><strong style="color:#FFCC00;">DEUTSCHLAND DAILY</strong> — ドイツの今を、日本と地域の未来につなぐ毎朝の情報誌</p>
+        <p style="color:rgba(255,255,255,.55);">編集：DEUTSCHLAND DAILY 編集部</p>
+        <p style="color:rgba(255,255,255,.55);">2026年12月15日（Tue） 発行 &nbsp;|&nbsp; ドイツの報道・公式発表を AI が収集・日本語で要約・考察</p>
+        <div class="footer-links">
+            <a href="https://tsukasabbb.github.io/deutschland_daily/archive.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">📚 バックナンバー</a>
+            <a href="https://tsukasabbb.github.io/deutschland_daily/subscribe.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">📧 メルマガ登録</a>
+        </div>
+    </footer>
+
+</body>
+</html>
