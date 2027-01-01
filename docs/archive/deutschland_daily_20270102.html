@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEUTSCHLAND DAILY — 2027年1月2日（Sat）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber:   #C9A227;
+            --amber2:  #FFCC00;
+            --ink:     #141414;
+            --ink2:    #2E2E2E;
+            --muted:   #6B6B6B;
+            --paper:   #F7F6F3;
+            --card:    #FFFFFF;
+            --rule:    #D9D5CC;
+            --blue:    #9B1C1C;
+            --blue-bg: #FBF3F0;
+            --nav-h:   52px;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { font-size:17px; scroll-behavior:smooth; scroll-padding-top:calc(var(--nav-h) + 8px); }
+        body {
+            font-family:'Noto Serif JP',Georgia,serif;
+            background:var(--paper);
+            color:var(--ink);
+            line-height:1.9;
+            -webkit-font-smoothing:antialiased;
+        }
+
+        /* ════ MASTHEAD ════ */
+        .masthead {
+            background:var(--ink);
+            color:#fff;
+            padding:2.2rem 1.5rem 1.6rem;
+            text-align:center;
+            position:relative;
+            overflow:hidden;
+        }
+        .masthead::before {
+            content:'';
+            position:absolute; inset:0;
+            background:repeating-linear-gradient(
+                90deg,
+                rgba(255,204,0,.05) 0px, rgba(255,204,0,.05) 1px,
+                transparent 1px, transparent 60px
+            );
+            pointer-events:none;
+        }
+        .masthead-eyebrow {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.65rem;
+            letter-spacing:.35em;
+            color:var(--amber2);
+            text-transform:uppercase;
+            margin-bottom:.8rem;
+        }
+        .masthead-title {
+            font-family:'Playfair Display','Noto Serif JP',serif;
+            font-size:clamp(2.8rem,8vw,5.5rem);
+            font-weight:900;
+            letter-spacing:.06em;
+            color:#fff;
+            line-height:1;
+            text-shadow:0 2px 24px rgba(255,204,0,.25);
+        }
+        .masthead-rule {
+            border:none;
+            height:1px;
+            background:linear-gradient(90deg,transparent,var(--amber),transparent);
+            margin:.9rem auto;
+            width:min(480px,80%);
+        }
+        .masthead-meta {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.68rem;
+            color:rgba(255,255,255,.55);
+            display:flex;
+            justify-content:center;
+            gap:1.5rem;
+            flex-wrap:wrap;
+        }
+        .masthead-meta span { display:flex; align-items:center; gap:.35rem; }
+        .masthead-editor {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            color:rgba(255,255,255,.65);
+            letter-spacing:.05em;
+            margin-bottom:.6rem;
+        }
+        .masthead-tagline {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            color:rgba(255,255,255,.4);
+            margin-top:.7rem;
+            letter-spacing:.08em;
+        }
+
+        /* ════ GREETING ════ */
+        .greeting-band {
+            background:var(--paper);
+            border-bottom:1px solid var(--rule);
+            padding:1.2rem var(--side);
+            max-width:var(--max-w);
+            margin:0 auto;
+            width:100%;
+        }
+        .greeting-text {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.88rem;
+            color:var(--ink2);
+            line-height:1.8;
+            margin-bottom:.3rem;
+        }
+        .greeting-link {
+            margin-top:.6rem;
+            font-size:.82rem;
+        }
+        .greeting-link a {
+            color:var(--amber);
+            text-decoration:none;
+            border-bottom:1px solid currentColor;
+            padding-bottom:1px;
+        }
+        .greeting-link a:hover { color:var(--ink); }
+
+        /* ════ NAV ════ */
+        .category-nav {
+            background:var(--ink);
+            border-top:1px solid #2a2a2a;
+            height:var(--nav-h);
+            display:flex;
+            align-items:stretch;
+            justify-content:center;
+            position:sticky;
+            top:0;
+            z-index:200;
+            box-shadow:0 2px 12px rgba(0,0,0,.4);
+        }
+        .nav-filter, .nav-archive {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.72rem;
+            font-weight:700;
+            letter-spacing:.1em;
+            color:rgba(255,255,255,.5);
+            text-decoration:none;
+            padding:0 1.1rem;
+            display:flex;
+            align-items:center;
+            gap:.45rem;
+            border:none;
+            background:none;
+            cursor:pointer;
+            position:relative;
+            transition:color .2s;
+            white-space:nowrap;
+        }
+        .nav-filter::after {
+            content:'';
+            position:absolute;
+            bottom:0; left:50%; right:50%;
+            height:2px;
+            background:var(--amber2);
+            transition:left .2s, right .2s;
+        }
+        .nav-filter:hover, .nav-archive:hover { color:rgba(255,255,255,.9); }
+        .nav-filter.active { color:#fff; }
+        .nav-filter.active::after { left:0; right:0; }
+        .nav-dot {
+            width:7px; height:7px;
+            border-radius:50%;
+            flex-shrink:0;
+        }
+        .nav-badge {
+            font-size:.6rem;
+            background:rgba(255,255,255,.12);
+            color:rgba(255,255,255,.5);
+            border-radius:9px;
+            padding:.05rem .42rem;
+            font-weight:500;
+        }
+        .nav-filter.active .nav-badge {
+            background:var(--amber);
+            color:#fff;
+        }
+        .nav-sep {
+            width:1px;
+            background:rgba(255,255,255,.1);
+            align-self:center;
+            height:60%;
+            flex-shrink:0;
+        }
+        .nav-archive {
+            border-left:1px solid rgba(255,255,255,.1);
+            margin-left:.5rem;
+            padding-left:1.2rem;
+            color:var(--amber2);
+            opacity:.8;
+        }
+        .nav-archive:hover { opacity:1; }
+
+        /* ════ MAIN ════ */
+        main {
+            max-width:760px;
+            margin:0 auto;
+            padding:2.8rem 1.5rem 5rem;
+        }
+        .section-heading {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.65rem;
+            font-weight:700;
+            letter-spacing:.28em;
+            text-transform:uppercase;
+            color:var(--amber);
+            border-bottom:1px solid var(--rule);
+            padding-bottom:.6rem;
+            margin-bottom:2.2rem;
+            display:flex;
+            align-items:center;
+            gap:.6rem;
+        }
+        .section-heading::before {
+            content:''; display:block;
+            width:18px; height:2px; background:var(--amber);
+        }
+
+        /* ════ ARTICLE ════ */
+        .article {
+            background:var(--card);
+            border-left:4px solid var(--cat-color, var(--muted));
+            border-radius:0 4px 4px 0;
+            padding:1.8rem 2rem 1.6rem;
+            margin-bottom:1.6rem;
+            box-shadow:0 1px 4px rgba(0,0,0,.06);
+            transition:opacity .25s, transform .25s;
+        }
+        .article.hidden {
+            display:none;
+        }
+        .article-kicker {
+            display:flex;
+            align-items:center;
+            gap:.6rem;
+            margin-bottom:.7rem;
+        }
+        .article-rank {
+            font-family:'Playfair Display',serif;
+            font-size:1.7rem;
+            font-weight:900;
+            color:var(--rule);
+            line-height:1;
+            min-width:2rem;
+        }
+        .article-category {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.62rem;
+            font-weight:700;
+            letter-spacing:.15em;
+            color:#fff;
+            background:var(--cat-color, var(--muted));
+            padding:.18rem .65rem;
+            border-radius:2px;
+        }
+        .article-popularity { margin-left:auto; font-size:.75rem; color:var(--amber2); }
+        .article-headline {
+            font-family:'Noto Serif JP',serif;
+            font-size:1.3rem;
+            font-weight:700;
+            line-height:1.55;
+            color:var(--ink);
+            margin-bottom:.6rem;
+        }
+        .article-deck {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.85rem;
+            font-weight:500;
+            color:var(--ink2);
+            border-left:3px solid var(--amber);
+            padding-left:.75rem;
+            margin-bottom:.85rem;
+            line-height:1.65;
+        }
+        .article-byline {
+            display:flex;
+            gap:1rem;
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.68rem;
+            color:var(--muted);
+            padding-bottom:.75rem;
+            border-bottom:1px solid var(--rule);
+            margin-bottom:1.1rem;
+            flex-wrap:wrap;
+        }
+        .article-body p {
+            font-size:.95rem;
+            line-height:1.95;
+            color:#2E2E2E;
+            margin-bottom:1.1em;
+            text-align:justify;
+        }
+        .article-body p:last-child { margin-bottom:0; }
+        .analysis {
+            background:var(--blue-bg);
+            border-left:3px solid var(--blue);
+            padding:.9rem 1.1rem;
+            margin-top:1.3rem;
+            border-radius:0 3px 3px 0;
+        }
+        .analysis-label {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.62rem;
+            font-weight:700;
+            letter-spacing:.18em;
+            text-transform:uppercase;
+            color:var(--blue);
+            display:block;
+            margin-bottom:.4rem;
+        }
+        .analysis p {
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.82rem;
+            line-height:1.85;
+            color:#2a1a1a;
+        }
+        .article-source {
+            margin-top:1.1rem;
+            font-family:'Noto Sans JP',sans-serif;
+        }
+        .article-source a {
+            font-size:.72rem;
+            color:var(--blue);
+            text-decoration:none;
+            border-bottom:1px solid currentColor;
+            padding-bottom:1px;
+            opacity:.8;
+        }
+        .article-source a:hover { opacity:1; color:var(--amber); }
+
+        /* ── no-results ── */
+        .no-results {
+            text-align:center;
+            padding:3rem;
+            color:var(--muted);
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.85rem;
+            display:none;
+        }
+
+        /* ════ FOOTER ════ */
+        .site-footer {
+            background:var(--ink);
+            color:rgba(255,255,255,.35);
+            text-align:center;
+            padding:2.5rem 1rem;
+            font-family:'Noto Sans JP',sans-serif;
+            font-size:.7rem;
+            line-height:2;
+        }
+        .site-footer strong { color:var(--amber2); }
+        .footer-links { margin-top:.6rem; display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; }
+        .footer-links a { color:rgba(255,255,255,.45); text-decoration:none; }
+        .footer-links a:hover { color:var(--amber2); }
+
+        /* ════ RESPONSIVE ════ */
+        @media(max-width:600px) {
+            html { font-size:15px; }
+            main { padding:1.8rem 1rem 3.5rem; }
+            .article { padding:1.3rem 1.2rem 1.2rem; }
+            .article-headline { font-size:1.15rem; }
+            .nav-filter, .nav-archive { padding:0 .7rem; font-size:.65rem; }
+            .nav-badge { display:none; }
+        }
+        /* 国旗3色のライン */
+        .flag-bar { display:flex; height:5px; }
+        .flag-bar span { flex:1; }
+        .nav-scroll { overflow-x:auto; justify-content:flex-start; }
+        @media(min-width:900px) { .nav-scroll { justify-content:center; } }
+    </style>
+</head>
+<body>
+
+    <header class="masthead" style="background-color:#141414;">
+        <p class="masthead-eyebrow" style="color:#FFCC00;">ドイツ最新事情マガジン — 日独交流の視点から</p>
+        <h1 class="masthead-title" style="color:#ffffff;">DEUTSCHLAND DAILY</h1>
+        <div class="masthead-rule" style="background-color:#C9A227;"></div>
+        <p class="masthead-editor" style="color:rgba(255,255,255,.65);">✍ 編集　DEUTSCHLAND DAILY 編集部</p>
+        <div class="masthead-meta">
+            <span style="color:rgba(255,255,255,.55);">📅 2027年1月2日（Sat） 発行</span>
+            <span style="color:rgba(255,255,255,.55);">🇩🇪 文化・ビール・教育・政治・哲学・ビジネス・科学・ライフ 6本</span>
+            <span style="color:rgba(255,255,255,.55);">✦ Powered by Claude AI</span>
+        </div>
+        <p class="masthead-tagline" style="color:rgba(255,255,255,.4);">ドイツの今を、日本と地域の未来につなぐ毎朝の情報誌</p>
+    </header>
+    <div class="flag-bar"><span style="background-color:#000000;"></span><span style="background-color:#DD0000;"></span><span style="background-color:#FFCC00;"></span></div>
+
+    <div class="greeting-band">
+        <p class="greeting-text">おはようございます。DEUTSCHLAND DAILY 編集部です。</p>
+        <p class="greeting-text">ドイツの現地メディアや公式発表から、今日知っておきたいニュースを6本選び、日本語で要約しました。各記事には、日独の文化交流と国際的な未来を見すえた編集部の考察を添えています。</p>
+        <p class="greeting-link"><a href="https://tsukasabbb.github.io/deutschland_daily/">▶ 最新号をブラウザで読む　https://tsukasabbb.github.io/deutschland_daily/</a></p>
+    </div>
+
+    <nav class="category-nav nav-scroll" aria-label="カテゴリフィルター" style="background-color:#141414;">
+        <button class="nav-filter active" onclick="filter(this,'all')" style="color:#ffffff;">
+            <span class="nav-dot" style="background-color:#888"></span>すべて
+            <span class="nav-badge" style="background-color:#C9A227;color:#ffffff;">6</span>
+        </button>
+        <span class="nav-sep" style="background-color:rgba(255,255,255,.15);"></span>
+        <button class="nav-filter" onclick="filter(this,'文化')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#8C2D19"></span>文化
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ビール')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#B8860B"></span>ビール
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'教育')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#2E6B8C"></span>教育
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'政治')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#1F3A5F"></span>政治
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'哲学')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#5B3A8C"></span>哲学
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">0</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ビジネス')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#1E6B4A"></span>ビジネス
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'科学')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#0F7C8C"></span>科学
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <button class="nav-filter" onclick="filter(this,'ライフ')" style="color:rgba(255,255,255,.75);">
+            <span class="nav-dot" style="background-color:#B5476B"></span>ライフ
+            <span class="nav-badge" style="background-color:rgba(255,255,255,.15);color:rgba(255,255,255,.75);">1</span>
+        </button>
+        <span class="nav-sep" style="background-color:rgba(255,255,255,.15);"></span>
+        <a class="nav-archive" href="https://tsukasabbb.github.io/deutschland_daily/archive.html" target="_blank" rel="noopener" style="color:#FFCC00;">📚 バックナンバー</a>
+    </nav>
+
+    <main>
+        <p class="section-heading">Heute aus Deutschland — Top 6</p>
+
+        <article class="article" id="article-1" data-category="政治" style="--cat-color:#1F3A5F">
+            <div class="article-kicker">
+                <span class="article-rank">01</span>
+                <span class="article-category">🏛 政治</span>
+                <span class="article-popularity">⭐⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ドイツの燃料減税が終了、ガソリンは1リットル約17セント上昇　上限価格制度は1月6日から</h2>
+            <p class="article-deck">元日に「値上げは1日1回」の規制も同時に終わった。値上がりの理由をめぐり、業界の中でも見方が分かれている。</p>
+            <div class="article-byline">
+                <span>ドイツ公共放送ZDF「ZDFホイテ」</span>
+                <span>ドイツ(全国)</span>
+                <span>発表日: 2027年1月1日</span>
+            </div>
+            <div class="article-body">
+                <p>ドイツで燃料にかかる税を一時的に下げる措置「タンクラバット」が年末で終わり、1月1日に燃料価格が上がった。ZDFホイテによると、全ドイツ自動車クラブ（ADAC）の調べで、元日の朝はスーパーE10（エタノールを混ぜたガソリン）と軽油がともに前夜より約17セント高かった。午後の全国平均はE10が1リットル1.99ユーロ、軽油が2.21ユーロ。減税は過去3か月、1リットルあたり16.7セント分の負担を軽くしていた。ADACは、祝日で価格を報告したスタンドが約半数にとどまり、数字の意味は限られるとしている。</p>
+                <p>値上げを正午の1日1回に限る「12時ルール」も、同じ日に廃止された。スタンドの業界団体TIVは、減税中に安く仕入れた燃料を高く売っているとして石油会社を批判した。一方、石油業界の団体は、値上がりの理由は政治の枠組みが変わったことだけだと反論している。1月6日からは、連邦カルテル庁の部署が平日ごとに定める上限価格が適用される。制度は連邦参議院の承認を得たが、専門家からは、価格を抑える効果は大きくないとの見方も出ている。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>燃料の値段は、車に頼る地域の暮らしに直結する。広い県土をもつ岩手でも、通勤や通院、農作業、冬の暖房に燃料は欠かせず、ドイツの地方の人々と悩みは重なる。減税、値上げ回数の制限、上限価格と、ドイツが試してきた方法とその結果は、立場を問わず考える材料になる。両国の地域に住む人どうしが、公共交通や相乗りなど「移動を支える工夫」を持ち寄って話せば、身近で実りある交流になるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.zdfheute.de/wirtschaft/spritpreise-ende-tankrabatt-preisanstieg-100.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-2" data-category="科学" style="--cat-color:#0F7C8C">
+            <div class="article-kicker">
+                <span class="article-rank">02</span>
+                <span class="article-category">🔬 科学</span>
+                <span class="article-popularity">⭐⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ドイツの太陽光発電、初めて石炭火力を上回る　2026年は過去最高の約102テラワット時、フラウンホーファー研究所が分析</h2>
+            <p class="article-deck">再生可能エネルギーの割合は61.2％に。一方で風力発電の整備は目標に届かず、電力の卸売価格は上がった。</p>
+            <div class="article-byline">
+                <span>フラウンホーファー太陽エネルギーシステム研究所（ISE）</span>
+                <span>ドイツ(バーデン＝ヴュルテンベルク州フライブルク)</span>
+                <span>発表日: 2027年1月1日</span>
+            </div>
+            <div class="article-body">
+                <p>フラウンホーファー太陽エネルギーシステム研究所（ISE）は1月1日、2026年の発電データの分析を発表した。ドイツの太陽光発電は自家消費を含めて約102テラワット時と過去最高になり、前年より約13％増えた。褐炭と石炭の火力発電の合計を、初めて上回った。最大の電源は風力の約144テラワット時で、9.3％増えた。公共の電力網に送られた電力に占める再生可能エネルギーの割合は61.2％だった。水力は雨や雪が少なく、14テラワット時と記録的な低さに落ち込んだ。</p>
+                <p>課題も残る。陸上風力の設備は73.4ギガワットで、2026年末の目標の84ギガワットに届かなかった。電力の卸売価格は、天然ガスの値上がりなどを受けて前年より45.7％高く、年平均で1メガワット時あたり126ユーロになった。研究所のレオンハルト・ガンディ氏は、夜や冬の価格をガスが決める状況を変えるには「もっと多くの風車と蓄電設備が必要だ」と述べた。大型蓄電池の容量は、1年で4.1ギガワット時から10.2ギガワット時に増えた。EU全体でも、太陽光は全加盟国で過去最高だった。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>日差しの強い国とはいえないドイツで、太陽光が石炭を上回ったことは、長く続けた積み重ねの結果といえる。岩手は風力や地熱、木質バイオマスに恵まれ、地域でエネルギーをつくる取り組みも進む。研究所のあるフライブルクは環境のまちづくりで知られ、日本からの視察も多い。成果だけでなく、風力の遅れや価格の上昇といった悩みも率直に語り合えば、自治体や高校生、技術者の交流はいっそう深まるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.ise.fraunhofer.de/de/presse-und-medien/presseinformationen/2027/solarstrom-europaweit-auf-rekordniveau.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-3" data-category="ビジネス" style="--cat-color:#1E6B4A">
+            <div class="article-kicker">
+                <span class="article-rank">03</span>
+                <span class="article-category">💼 ビジネス</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ユーロの紙幣と硬貨、流通開始から25年　12か国から21か国に拡大、独連銀総裁「国民の80％が支持」</h2>
+            <p class="article-deck">2002年の元日にマルクが姿を消した。3億人を超える人々の通貨になった今も、評価は分かれている。</p>
+            <div class="article-byline">
+                <span>ドイツ公共放送ZDF「ZDFホイテ」</span>
+                <span>ドイツ(全国)</span>
+                <span>発表日: 2027年1月1日</span>
+            </div>
+            <div class="article-body">
+                <p>欧州の共通通貨ユーロの現金が流通を始めてから、1月1日で25年を迎えた。ZDFホイテが節目に合わせて歩みを振り返った。2002年1月1日、ドイツのマルクやフランスのフラン、スペインのペセタに代わって導入され、今では3億人を超える人々が使う。ドイツ連邦銀行のヨアヒム・ナーゲル総裁は「始まりは12か国だったが、いまは21か国だ」と語り、ドイツ人の80％がユーロを良いと考えていると述べた。</p>
+                <p>道のりは平らではなかった。2008年の銀行危機のあと、ギリシャなど借金の多い国が行き詰まり、支援に数千億ユーロが必要になった。導入時のドイツ財務相ハンス・アイヒェル氏は、ユーロがなければ各国の通貨が値上がりと値下がりを繰り返し、欧州は混乱していただろうと話し、マルクへの回帰は「ばかげている」とした。一方、導入当時に批判していたキリスト教社会同盟（CSU）のペーター・ガウヴァイラー氏は、安定の約束が互いに借金を支え合う仕組みに変わったと批判する。新しい紙幣のデザインや「デジタルユーロ」の準備も進んでいる。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>両替をせずに国境を越えられる便利さは、旅行や留学、商売を通じて人の行き来を後押ししてきた。岩手からドイツを訪れる人も、同じ財布のまま隣の国まで足を延ばせる。南部鉄器や日本酒、木工品を欧州に届けたい地域の事業者にとっても、一つの通貨で21か国と取引できる意味は大きい。マルクの時代を知る世代と、ユーロしか知らない若者に話を聞く催しは、お金を入り口に欧州の歩みを学ぶよい機会になるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.zdfheute.de/wirtschaft/euro-bargeld-25-jahre-euro-gemeinschaftswaehrung-100.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-4" data-category="ライフ" style="--cat-color:#B5476B">
+            <div class="article-kicker">
+                <span class="article-rank">04</span>
+                <span class="article-category">🌿 ライフ</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ドイツの年越し、おおむね平穏に　ベルリンのブランデンブルク門に最大2万2000人、花火の事故で2人死亡</h2>
+            <p class="article-deck">警察や消防の出動は例年よりやや少なめ。一方で、花火によるけがや、救助にあたる人への攻撃は今年も起きた。</p>
+            <div class="article-byline">
+                <span>ドイツ公共放送ZDF「ZDFホイテ」／日刊紙ターゲスシュピーゲル</span>
+                <span>ドイツ(全国)</span>
+                <span>発表日: 2027年1月1日</span>
+            </div>
+            <div class="article-body">
+                <p>ドイツは2027年をおおむね平穏に迎えた。ZDFホイテによると、ベルリンのブランデンブルク門の前では、警察の発表で最大2万2000人が新年を祝った。警察と消防にとって、これまでの年よりやや落ち着いた夜だったという。ターゲスシュピーゲル紙によると、ハンブルクでも桟橋の周辺に約1万4000人、ザンクトパウリ地区に最大2万5000人が集まり、大半は穏やかに過ごした。</p>
+                <p>一方、花火や爆竹の事故で、ニーダーザクセン州の39歳の男性とブランデンブルク州の男性の計2人が亡くなった。ベルリンの救急病院では約20人が花火によるけがの治療を受け、うち10人は重傷だった。ベルリンでは409人が拘束され、市の内務担当相は「大部分で平和に祝った」と総括した。ハンブルクの一部地区では、通行人や出動した人たちに花火が投げつけられ、警察官6人が負傷した。隣のオランダでは、花火の販売と使用を全国で禁じる初めての年越しとなったが、違反も相次いだ。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>除夜の鐘と初詣で静かに年を迎える日本と、零時に自ら花火を上げて祝うドイツ。過ごし方は違っても、家族や友人の無事を願う気持ちは同じである。楽しい夜の裏で、消防や警察、病院の人々が働いていることも変わらない。岩手の花火大会では、花火師と地域が力を合わせて安全に楽しむ場をつくってきた。互いの年越しを紹介し合い、安全に祝う知恵も分かち合う新年の集いを開けば、文化の違いがよい会話の種になるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.zdfheute.de/panorama/silvester-neujahr-2027-deutschland-100.html" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-5" data-category="教育" style="--cat-color:#2E6B8C">
+            <div class="article-kicker">
+                <span class="article-rank">05</span>
+                <span class="article-category">🎓 教育</span>
+                <span class="article-popularity">⭐⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">ドイツの教育相会議、議長にハンブルクのベケリス氏　2027年は「測れる教育目標」を3月と6月に決定へ</h2>
+            <p class="article-deck">8月からは小学2年生にも終日保育の権利が広がる。12月には、4年生の読む力の国際調査の結果も出る。</p>
+            <div class="article-byline">
+                <span>教育専門サイト「ドイツ学校ポータル」</span>
+                <span>ドイツ(ハンブルク)</span>
+                <span>発表日: 2026年12月30日</span>
+            </div>
+            <div class="article-body">
+                <p>ドイツ各州の教育相でつくる教育相会議（BMK）の議長に、1月1日付でハンブルク州のクセニア・ベケリス学校・家庭・職業教育相（社会民主党）が就く。ドイツ学校ポータルが12月30日、2027年の学校をめぐる動きの見通しとして伝えた。バイエルン州のアンナ・シュトルツ教育・文化相（自由な有権者）からの交代で、議長は各州が順に務める。3月と6月の会合では、達成度を測れる教育目標と、教育の状況を継続して調べる仕組みについて決める予定だ。6月の会合はハンブルクで開く。</p>
+                <p>学校現場の変化も続く。新学年からは、終日の保育を受ける権利が小学2年生にも広がり、2029年度には1〜4年生の全員が対象になる。バーデン＝ヴュルテンベルク州は、授業中も休み時間も携帯電話を禁じる規則を、9月からすべての公立学校で始める計画だ。12月7日には、小学4年生の読む力を調べる国際調査「IGLU」の2026年の結果が公表される見込み。2021年の前回調査では、4人に1人が最低限の水準に届かなかった。教員不足も引き続き課題になるという。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>教育の権限を16の州がもつドイツでは、違いを認めながら共通の目標を探る話し合いが欠かせない。放課後の居場所づくり、スマートフォンとの付き合い方、読む力の育て方は、岩手の学校や家庭にとっても身近な課題である。本を読み合う活動なら、言葉の壁を越えて始めやすい。宮沢賢治の童話とグリム童話を、両国の子どもたちがそれぞれの言葉で朗読し、オンラインで届け合う。そんな小さな試みが、長く続く学校交流の入り口になればうれしい。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://deutsches-schulportal.de/bildungswesen/jahresvorschau-2027-was-auf-die-schulen-im-neuen-jahr-zukommt/" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+        <article class="article" id="article-6" data-category="文化" style="--cat-color:#8C2D19">
+            <div class="article-kicker">
+                <span class="article-rank">06</span>
+                <span class="article-category">🎭 文化</span>
+                <span class="article-popularity">⭐⭐⭐</span>
+            </div>
+            <h2 class="article-headline">メルケル元首相の肖像画、ベルリンでの展示は1月3日まで　ボーデ博物館の来館者が2倍に、若者も列</h2>
+            <p class="article-deck">描いたのは、手書きの手紙で応募した若い画家。展示のあとは貸し出しの形で首相府に移る。</p>
+            <div class="article-byline">
+                <span>美術誌モノポール（dpa通信）</span>
+                <span>ドイツ(ベルリン)</span>
+                <span>発表日: 2026年12月27日</span>
+            </div>
+            <div class="article-body">
+                <p>ベルリンの「博物館島」にあるボーデ博物館で開かれているアンゲラ・メルケル元首相の肖像画の展示が、1月3日で終わる。美術誌モノポールがdpa通信の記事として12月27日に伝えた。絵は2026年夏に公開され、その後、同館の来館者は2倍に増えた。展示のあとは、貸し出しの形で首相府に移る予定だ。首相府には、歴代首相の肖像画が並ぶ。</p>
+                <p>描いたのは若い画家ジェレミー・ケラス氏で、メルケル氏に手書きの手紙を送って応募した。メルケル氏は時間をかけて画家を選んだという。絵の中の同氏は、金茶色の背景の前に青い上着で立ち、片手をいすの背に置いている。プロイセン文化財団のマリオン・アッカーマン総裁は「若い人がこんなに多く来たことに驚いた」と話した。展示場所は、君主の肖像画が並ぶフランスの部屋。総裁は、民主主義の時代に注文して描かれる肖像画の意味を考えるきっかけになるとみている。</p>
+            </div>
+            <div class="analysis">
+                <span class="analysis-label">編集部の考察 — 日独交流の視点</span>
+                <p>政治家としての評価とは別に、一枚の絵が若者を博物館に呼び、世代をこえた会話を生んだことが興味深い。古い君主の肖像と並べて見せる工夫も、歴史を今につなぐ力をもつ。岩手にも、萬鉄五郎や松本竣介のように、人の姿を独自の目で描いた画家がいる。両国の若い画家が互いの町を訪ね、そこで暮らす人の肖像を描いて展示する。そんな交流ができれば、絵を通じて相手の国の「顔」が見えてくるだろう。</p>
+            </div>
+            <div class="article-source">
+                <a href="https://www.monopol-magazin.de/merkels-portraet-nur-noch-kurze-zeit-im-museum" target="_blank" rel="noopener">
+                    オリジナル記事を読む →
+                </a>
+            </div>
+        </article>
+
+
+        <p class="no-results" id="no-results">該当する記事がありません</p>
+    </main>
+
+    <script>
+    function filter(btn, cat) {
+        document.querySelectorAll('.nav-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        let visible = 0;
+        document.querySelectorAll('article.article').forEach(a => {
+            const show = cat === 'all' || a.dataset.category === cat;
+            a.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+    }
+    </script>
+
+    <footer class="site-footer" style="background-color:#141414;">
+        <p style="color:rgba(255,255,255,.55);"><strong style="color:#FFCC00;">DEUTSCHLAND DAILY</strong> — ドイツの今を、日本と地域の未来につなぐ毎朝の情報誌</p>
+        <p style="color:rgba(255,255,255,.55);">編集：DEUTSCHLAND DAILY 編集部</p>
+        <p style="color:rgba(255,255,255,.55);">2027年1月2日（Sat） 発行 &nbsp;|&nbsp; ドイツの報道・公式発表を AI が収集・日本語で要約・考察</p>
+        <div class="footer-links">
+            <a href="https://tsukasabbb.github.io/deutschland_daily/archive.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">📚 バックナンバー</a>
+            <a href="https://tsukasabbb.github.io/deutschland_daily/subscribe.html" target="_blank" rel="noopener" style="color:rgba(255,255,255,.75);">📧 メルマガ登録</a>
+        </div>
+    </footer>
+
+</body>
+</html>
